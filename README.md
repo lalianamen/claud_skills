@@ -99,3 +99,27 @@ app's local MCP server, so it works only with Claude running on the same compute
 | Skill | What it does | Простой запрос |
 |---|---|---|
 | `/openreel` | Connects OpenReel Video to Claude and edits the open project: cut, captions, text, audio, export | `/openreel обрежь видео до 30 секунд, добавь английские субтитры и экспортируй 1080x1920` |
+
+## founder-skill (Jake Schincariol, MIT)
+Copied from https://github.com/Jakeschincariol/founder-skill (commit fd9385b, license: `LICENSE` in each
+`.claude/skills/founder-*` folder). Eleven skills that test a business idea before launch. They share a
+`founder/` folder in the project and read each other's files, so run them in this order:
+board → competitors → consumer → pricing → offer → cfo → marketing → brand → ops → launch → plan.
+Each one also runs alone. The Python tools need Python 3.8+ and do not use the network. The buyer
+panel is simulated: read its buy rate as an upper bound and confirm with real customers.
+`/founder-board` and `/founder-consumer` start several subagents (the panel runs 100 by default, 20 with
+`--quick`), so they cost more tokens.
+
+| Skill | What it does | Простой запрос |
+|---|---|---|
+| `/founder-board` | Three-member "board" (Hormozi offers, Thiel monopoly, Jobs product lenses) scores the idea, names the risks, votes | `/founder-board идея: годовой сервисный договор на кондиционер и печь за $199 в Лос-Анджелесе` |
+| `/founder-competitors` | Maps competitors and substitutes from public sources: prices, positioning, review complaints, with links | `/founder-competitors HVAC-компании в долине Сан-Фернандо: цены за вызов и на что жалуются в отзывах` |
+| `/founder-consumer` | Simulated panel of buyer agents: who buys, who doesn't, why, what would flip a no | `/founder-consumer --quick владельцы домов в LA, 35–60 лет, оффер: чистка и проверка кондиционера за $89` |
+| `/founder-pricing` | Acceptable price range (Van Westendorp) vs. competitors and margin; good/better/best ladder | `/founder-pricing какую цену ставить за диагностику и за сервисный договор` |
+| `/founder-offer` | Builds the offer stack: bonuses, guarantee, real urgency, name; re-tests it on the panel | `/founder-offer оффер на замену кондиционера с гарантией и рассрочкой` |
+| `/founder-cfo` | Unit economics: margin per job, break-even per day, year 1 by month, cash needed, payback | `/founder-cfo посчитай маржу и безубыточность: 2 техника, средний чек ремонта $350, установки $9000` |
+| `/founder-marketing` | Positioning, channels, dated 30-day campaign, 10 hooks, max cost per customer | `/founder-marketing план на 30 дней перед сезоном отопления` |
+| `/founder-brand` | Name ideas with trademark/domain checks, voice, tagline, brief for the look | `/founder-brand название и слоган для отдельного бренда сервисных договоров` |
+| `/founder-ops` | Suppliers, staffing, daily routines, permits to check, risk register | `/founder-ops как организовать выезды, склад запчастей и лицензии для второго техника` |
+| `/founder-launch` | Cheap real-world test first, then a dated launch plan and first 30 days | `/founder-launch план запуска сервисных договоров с тестом на 20 клиентах` |
+| `/founder-plan` | Compiles all `founder/` files into one business plan with a computed verdict | `/founder-plan собери бизнес-план из того, что уже посчитали` |
