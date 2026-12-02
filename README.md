@@ -99,3 +99,25 @@ app's local MCP server, so it works only with Claude running on the same compute
 | Skill | What it does | Простой запрос |
 |---|---|---|
 | `/openreel` | Connects OpenReel Video to Claude and edits the open project: cut, captions, text, audio, export | `/openreel обрежь видео до 30 секунд, добавь английские субтитры и экспортируй 1080x1920` |
+
+## youtube-agent (Jake Schincariol, v1.0.0, MIT)
+Copied from https://github.com/Jakeschincariol/youtube-agent-skill (commit a2feb21,
+license: `.claude/skills/LICENSE-youtube-agent`). 11 skills; six of them ship small Python 3 tools
+(standard library only, no network, no API key). Nothing is published: the skills write, you upload.
+Voice profile template: `.claude/skills/yt-voice-template.md`. Fill it in and save as
+`~/.claude/youtube/voice.md`; every skill reads it (in a cloud session the home folder is wiped,
+so paste it into the chat there instead).
+
+| Skill | What it does | Простой запрос |
+|---|---|---|
+| `/yt-script` | Idea into a spoken script: 5 hooks from 21 formulas, scored, retention beats marked | `/yt-script ролик: почему кондиционер дует тёплым воздухом и что проверить до вызова мастера` |
+| `/yt-package` | Title and thumbnail text checked as one pair: truncation, repeats, vagueness | `/yt-package заголовок "AC Not Cooling? Check This First", текст на обложке "WARM AIR?"` |
+| `/yt-seo` | Description, useful tags, the 3 searches the video should win | `/yt-seo описание и теги для видео про замену фильтра в печи, Лос-Анджелес` |
+| `/yt-shorts` | Finds Shorts inside a long video and writes a new first line for each | `/yt-shorts найди 3 Shorts в этой расшифровке: …` |
+| `/yt-edit` | Transcript into an edit list: dead air, filler words, retakes, with timecodes | `/yt-edit вот .srt моего ролика, что вырезать?` |
+| `/yt-chapters` | Chapters from a transcript that pass YouTube's chapter rules | `/yt-chapters сделай главы по этой расшифровке: …` |
+| `/yt-retention` | Reads the YouTube Studio retention export: where viewers leave and why | `/yt-retention вот CSV удержания из YouTube Studio, где уходят зрители?` |
+| `/yt-comment` | Sorts comments into 4 piles, drafts replies, says which to pin | `/yt-comment ответь на эти комментарии под видео: …` |
+| `/yt-plan` | A weekly plan that fits your hours: 1 main video, 1 quick one, 3 Shorts | `/yt-plan у меня 4 часа в неделю на YouTube, канал про ремонт кондиционеров` |
+| `/yt-viral` | What works in your niche, ranked by how far each video beat its own channel | `/yt-viral что сейчас заходит у HVAC-каналов на YouTube?` |
+| `/yt-audit` | Reviews the whole channel and ends with ONE fix | `/yt-audit проверь мой канал: ссылка …` |
