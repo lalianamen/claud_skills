@@ -121,3 +121,32 @@ so paste it into the chat there instead).
 | `/yt-plan` | A weekly plan that fits your hours: 1 main video, 1 quick one, 3 Shorts | `/yt-plan у меня 4 часа в неделю на YouTube, канал про ремонт кондиционеров` |
 | `/yt-viral` | What works in your niche, ranked by how far each video beat its own channel | `/yt-viral что сейчас заходит у HVAC-каналов на YouTube?` |
 | `/yt-audit` | Reviews the whole channel and ends with ONE fix | `/yt-audit проверь мой канал: ссылка …` |
+
+## marketingskills (Corey Haines, MIT)
+Copied from https://github.com/coreyhaines31/marketingskills (commit 68882ca,
+license: `.claude/skills/LICENSE-marketingskills`). 10 of its 53 skills, picked for LICENA's site
+content, conversion and SEO. Left out: each skill's `evals/` folder, and its `seo-audit` (name clash
+with the Anthropic `/seo-audit` above). Text only: no scripts, no hooks, no API keys. The skills read
+`.claude/product-marketing.md` if it exists (audience, offer, prices), so fill that in once per project.
+
+| Skill | What it does | Простой запрос |
+|---|---|---|
+| `/copywriting` | Writes or rewrites page copy: headline, benefits, CTA | `/copywriting перепиши первый экран главной licena.us для тех, кто сдаёт CSLB-экзамен` |
+| `/copy-editing` | Line-by-line edit of existing copy: clarity, proof, tone | `/copy-editing отредактируй текст страницы экзамена C-20 HVAC: …` |
+| `/cro` | Finds why a page does not convert and what to change | `/cro почему посетители страницы практики CSLB не переходят к оплате?` |
+| `/signup` | Improves the signup / trial flow | `/signup проверь регистрацию и 3-дневный пробный доступ LICENA` |
+| `/paywalls` | Upgrade screens and the free → paid moment | `/paywalls как показать платные блоки после бесплатных вопросов, чтобы покупали` |
+| `/programmatic-seo` | Template pages at scale that are useful, not thin | `/programmatic-seo как сделать 64 страницы экзаменов уникальными, а не шаблонными` |
+| `/ai-seo` | Get cited by ChatGPT, Perplexity, Google AI Overviews | `/ai-seo что поменять, чтобы ChatGPT советовал LICENA для подготовки к CSLB` |
+| `/schema` | JSON-LD structured data: FAQ, Course, Breadcrumb | `/schema проверь и улучши JSON-LD на странице гайда по лицензии C-20` |
+| `/site-architecture` | Page hierarchy, navigation, internal links | `/site-architecture предложи структуру разделов и перелинковку для гайдов по штатам` |
+| `/content-strategy` | What content to write next and why | `/content-strategy план из 10 новых гайдов, которые приведут трафик на LICENA` |
+
+## seo-hreflang (AgriciDaniel, claude-seo, MIT)
+Copied from https://github.com/AgriciDaniel/claude-seo/tree/main/skills/seo-hreflang (commit b209a09,
+license: `.claude/skills/seo-hreflang/LICENSE.txt`). Only this one skill of the pack: it needs none of
+the pack's Python scripts or hooks.
+
+| Skill | What it does | Простой запрос |
+|---|---|---|
+| `/seo-hreflang` | Checks and generates hreflang links between language versions | `/seo-hreflang проверь связки EN/ES/RU/HY на страницах LICENA` |
