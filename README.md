@@ -99,3 +99,16 @@ app's local MCP server, so it works only with Claude running on the same compute
 | Skill | What it does | Простой запрос |
 |---|---|---|
 | `/openreel` | Connects OpenReel Video to Claude and edits the open project: cut, captions, text, audio, export | `/openreel обрежь видео до 30 секунд, добавь английские субтитры и экспортируй 1080x1920` |
+
+## local-seo (based on claude-seo by AgriciDaniel, MIT)
+Adapted from the `seo-local` skill of https://github.com/AgriciDaniel/claude-seo (v2.7.1, commit b209a09,
+license: `.claude/skills/local-seo/LICENSE`), with its five local/GBP reference files. Changed: runs
+without the claude-seo plugin and its Python scripts (uses WebFetch/WebSearch, plus Semrush, Search
+Console or DataForSEO when connected); links to other `/seo` commands removed; added an HVAC / Los
+Angeles section (GBP categories, CSLB C-20 license, `HVACBusiness` schema, HVAC directories, seasonality).
+Left out: the rest of claude-seo (28 other skills, 20 agents, scripts, hooks). Its statistics are
+third-party studies copied from the original, not checked here.
+
+| Skill | What it does | Простой запрос |
+|---|---|---|
+| `/local-seo` | Local SEO audit: Google Business Profile, reviews, NAP and citations, `HVACBusiness` schema, service and city pages; score out of 100 and top 10 actions | `/local-seo проверь masterdomhvac.com для Google Maps в Лос-Анджелесе, вот мой профиль GBP: …` |
